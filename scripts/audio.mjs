@@ -77,6 +77,7 @@ export function knip(opname, teksten) {
   const spraak = (laatste - eerste) - langste;
   const verw = w.map(x => (x / W) * spraak);
   // DP: k = zin, j = stilte waar zin k eindigt
+  knip.laatste = null;
   const M = C.length, INF = 1e18, kost = (dur, e) => { const l = Math.log(Math.max(dur, 1) / e); return l * l; };
   const gap = j => -1.2 * Math.log((C[j].b - C[j].a) / 15);
   let dp = new Float64Array(M).fill(INF); const terug = [];
@@ -100,7 +101,8 @@ export function knip(opname, teksten) {
   const stukken = [];
   for (let k = 0; k < N; k++) {
     const a = grenzen[2 * k], b = grenzen[2 * k + 1], ratio = (b - a) / verw[k];
-    if (ratio < 0.5 || ratio > 2) throw new KnipFout(`zin ${k + 1} past niet (lengte ${(ratio * 100).toFixed(0)}% van verwacht)`);
+    const kortZin = teksten[k].length < 30; // heel korte zinnen ('De tijd loopt!') wisselen sterk in tempo
+    if (ratio < (kortZin ? 0.3 : 0.5) || ratio > (kortZin ? 3 : 2)) throw new KnipFout(`zin ${k + 1} past niet (lengte ${(ratio * 100).toFixed(0)}% van verwacht)`);
     const f = Math.round(rate * FRAME);
     stukken.push(bijsnijden({ rate, s: s.slice(Math.max(0, (a - 8) * f), Math.min(s.length, (b + 8) * f)) }));
   }

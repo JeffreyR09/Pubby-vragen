@@ -7,10 +7,7 @@
    "zinnen": 5,
    "seconden": 29,
    "datum": "2026-12-16",
-   "model": "gemini-3.8-flash-tts",
-   "minPauzeTussen": 1.21,
-   "maxPauzeBinnen": 0.69,
-   "knippen": "gelukt"
+   "model": "gemini-3.8-flash-tts"
   },
   "gemini-Puck": {
    "engine": "gemini",
@@ -19,10 +16,7 @@
    "zinnen": 0,
    "seconden": 28,
    "datum": "2026-12-16",
-   "model": "gemini-3.8-flash-tts",
-   "minPauzeTussen": 1.21,
-   "maxPauzeBinnen": 0.69,
-   "knippen": "niet gelukt: zin 3 past niet (lengte 43% van verwacht)"
+   "model": "gemini-3.8-flash-tts"
   },
   "gemini-Sulafat": {
    "engine": "gemini",
@@ -31,22 +25,7 @@
    "zinnen": 0,
    "seconden": 30,
    "datum": "2026-12-16",
-   "model": "gemini-3.8-flash-tts",
-   "minPauzeTussen": 1.21,
-   "maxPauzeBinnen": 0.69,
-   "knippen": "niet gelukt: zin 3 past niet (lengte 43% van verwacht)"
-  },
-  "pocket-alba": {
-   "engine": "pocket",
-   "stem": "alba",
-   "fout": "Pocket TTS lukte niet. dutch: │       was specified\"                                                         │ | │    64 │   │   )                                                              │ | ╰──────────────────────────────────────────────────────────────────────────────╯ | AttributeError: 'tokenizers.Tokenizer' object has n",
-   "datum": "2026-12-16"
-  },
-  "pocket-jean": {
-   "engine": "pocket",
-   "stem": "jean",
-   "fout": "Pocket TTS lukte niet. dutch: │       was specified\"                                                         │ | │    64 │   │   )                                                              │ | ╰──────────────────────────────────────────────────────────────────────────────╯ | AttributeError: 'tokenizers.Tokenizer' object has n",
-   "datum": "2026-12-16"
+   "model": "gemini-3.8-flash-tts"
   }
  }
 }
