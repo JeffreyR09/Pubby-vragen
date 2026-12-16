@@ -1,0 +1,52 @@
+{
+ "stemmen": {
+  "gemini-Sadachbia": {
+   "engine": "gemini",
+   "stem": "Sadachbia",
+   "bestand": "gemini-Sadachbia.mp3",
+   "zinnen": 0,
+   "seconden": 51,
+   "datum": "2026-12-16",
+   "model": "gemini-3.8-flash-tts",
+   "minPauzeTussen": 0.33,
+   "maxPauzeBinnen": 2.89,
+   "knippen": "niet gelukt: pauzes tussen zinnen (0.33 s) niet duidelijk langer dan binnen zinnen (2.89 s)"
+  },
+  "gemini-Puck": {
+   "engine": "gemini",
+   "stem": "Puck",
+   "bestand": "gemini-Puck.mp3",
+   "zinnen": 0,
+   "seconden": 48,
+   "datum": "2026-12-16",
+   "model": "gemini-3.8-flash-tts",
+   "minPauzeTussen": 0.6,
+   "maxPauzeBinnen": 1.69,
+   "knippen": "niet gelukt: pauzes tussen zinnen (0.60 s) niet duidelijk langer dan binnen zinnen (1.69 s)"
+  },
+  "gemini-Sulafat": {
+   "engine": "gemini",
+   "stem": "Sulafat",
+   "bestand": "gemini-Sulafat.mp3",
+   "zinnen": 0,
+   "seconden": 48,
+   "datum": "2026-12-16",
+   "model": "gemini-3.8-flash-tts",
+   "minPauzeTussen": 0.29,
+   "maxPauzeBinnen": 1.12,
+   "knippen": "niet gelukt: pauzes tussen zinnen (0.29 s) niet duidelijk langer dan binnen zinnen (1.12 s)"
+  },
+  "pocket-alba": {
+   "engine": "pocket",
+   "stem": "alba",
+   "fout": "Pocket TTS lukte niet: 9_2'\u001b[0m,\n\u001b[32m'english_7m_refl_2026-10'\u001b[0m, \u001b[32m'english_2026-09'\u001b[0m, \u001b[32m'english_2m_refl_2026-10'\u001b[0m, \n\u001b[32m'spanish_24l'\u001b[0m, \u001b[32m'portuguese'\u001b[0m, \u001b[32m'french_24l'\u001b[0m, \u001b[32m'english_2m_2026-10'\u001b[0m, \n\u001b[32m'english_18m_2026-10'\u001b[0m, \u001b[32m'english'\u001b[0m, \u001b[32m'english_2026-04'\u001b[0m, \u001b[32m'english_2026-04_24l'\u001b[0m, \n\u001b[32m'english_2026-01'\u001b[0m, \u001b[32m'dutch'\u001b[0m, \u001b[32m",
+   "datum": "2026-12-16"
+  },
+  "pocket-jean": {
+   "engine": "pocket",
+   "stem": "jean",
+   "fout": "Pocket TTS lukte niet: 9_2'\u001b[0m,\n\u001b[32m'english_7m_refl_2026-10'\u001b[0m, \u001b[32m'english_2026-09'\u001b[0m, \u001b[32m'english_2m_refl_2026-10'\u001b[0m, \n\u001b[32m'spanish_24l'\u001b[0m, \u001b[32m'portuguese'\u001b[0m, \u001b[32m'french_24l'\u001b[0m, \u001b[32m'english_2m_2026-10'\u001b[0m, \n\u001b[32m'english_18m_2026-10'\u001b[0m, \u001b[32m'english'\u001b[0m, \u001b[32m'english_2026-04'\u001b[0m, \u001b[32m'english_2026-04_24l'\u001b[0m, \n\u001b[32m'english_2026-01'\u001b[0m, \u001b[32m'dutch'\u001b[0m, \u001b[32m",
+   "datum": "2026-12-16"
+  }
+ }
+}
