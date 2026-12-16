@@ -10,7 +10,7 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import { schrijfMp3, bijsnijden, plak, duur, knip, leesAudioBestand } from './audio.mjs';
-import { geminiSpreek, STIJL, pocketSpreek, gekozenModel } from './tts.mjs';
+import { geminiSpreek, geminiTekst, pocketSpreek, gekozenModel } from './tts.mjs';
 
 const R = createRequire(import.meta.url)('./stem-regels.cjs');
 const MAP = 'docs/stem-proef', INFO = `${MAP}/proef.json`;
@@ -40,7 +40,7 @@ function fout(engine, stem, e) {
 if (soort === 'gemini') {
   for (const stem of stemmen) {
     try {
-      const opname = await geminiSpreek(`${STIJL}\n\n${ZINNEN.join('\n\n')}`, stem);
+      const opname = await geminiSpreek(geminiTekst(ZINNEN), stem);
       let stukken = null, extra = { model: gekozenModel() };
       try { stukken = knip(opname, ZINNEN); extra = { ...extra, ...knip.laatste, knippen: 'gelukt' }; }
       catch (e) { extra = { ...extra, ...(knip.laatste || {}), knippen: 'niet gelukt: ' + e.message }; }
