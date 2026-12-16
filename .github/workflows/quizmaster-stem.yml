@@ -1,0 +1,54 @@
+name: Quizmaster-stem
+
+# Spreekt alle zinnen van de quizmaster in (mp3-bestandjes in docs/stem).
+# Elke dag een stukje, tot alles klaar is (met de gratis Gemini-sleutel ongeveer 2 à 3 dagen).
+# Daarna alleen nog de nieuwe actuele vragen, direct nadat die gemaakt zijn.
+on:
+  schedule:
+    - cron: "41 8 * * *"   # elke dag rond 09:41 Nederlandse tijd, net na het verversen van de gratis Gemini-limiet
+  workflow_run:
+    workflows: ["Actuele vragen"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pubby-opslaan
+  cancel-in-progress: false
+
+jobs:
+  stem:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: ffmpeg klaarzetten
+        run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - uses: actions/setup-python@v5
+        if: ${{ vars.STEM_ENGINE == 'pocket' }}
+        with:
+          python-version: "3.12"
+      - name: Pocket TTS installeren
+        if: ${{ vars.STEM_ENGINE == 'pocket' }}
+        run: pip install pocket-tts --extra-index-url https://download.pytorch.org/whl/cpu
+      - name: Inspreken
+        run: node scripts/maak-stem.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          STEM_ENGINE: ${{ vars.STEM_ENGINE }}
+          STEM_VOICE: ${{ vars.STEM_VOICE }}
+          STEM_MODEL: ${{ vars.STEM_MODEL }}
+          POCKET_TAAL: ${{ vars.POCKET_TAAL }}
+      - name: Opslaan
+        run: |
+          git config user.name "pubby-bot"
+          git config user.email "pubby-bot@users.noreply.github.com"
+          git add docs/stem
+          git diff --cached --quiet || git commit -m "Quizmaster-stem bijgewerkt"
+          git pull --rebase && git push

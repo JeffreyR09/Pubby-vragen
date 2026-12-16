@@ -1,0 +1,18 @@
+{
+  "naam": "Pubby actuele vragen",
+  "bijgewerkt": "2026-12-16",
+  "vragen": [
+    {"id":"wk26a","vraag":"Welk land werd in juli 2026 wereldkampioen voetbal?","goed":"Spanje","fout":["Argentinië","Frankrijk","Engeland"],"niveau":"e","onderwerp":"Sport","houdbaar_tot":"2027-06-30","toegevoegd":"2026-12-16"},
+    {"id":"wk26b","vraag":"Wie scoorde het enige doelpunt in de WK-finale van 2026?","goed":"Ferran Torres","fout":["Lamine Yamal","Nico Williams","Dani Olmo"],"niveau":"h","onderwerp":"Sport","houdbaar_tot":"2027-06-30","toegevoegd":"2026-12-16"},
+    {"id":"wk26c","vraag":"Welk land werd derde op het WK voetbal van 2026?","goed":"Engeland","fout":["Frankrijk","Brazilië","Nederland"],"niveau":"x","onderwerp":"Sport","houdbaar_tot":"2027-06-30","toegevoegd":"2026-12-16"},
+    {"id":"wk26d","vraag":"Welke Spanjaard werd uitgeroepen tot beste speler van het WK 2026?","goed":"Rodri","fout":["Lamine Yamal","Pedri","Unai Simón"],"niveau":"x","onderwerp":"Sport","houdbaar_tot":"2027-06-30","toegevoegd":"2026-12-16"},
+    {"id":"wk26e","vraag":"Tegen welk land speelde Spanje de WK-finale van 2026?","goed":"Argentinië","fout":["Frankrijk","Brazilië","Portugal"],"niveau":"m","onderwerp":"Sport","houdbaar_tot":"2027-06-30","toegevoegd":"2026-12-16"},
+    {"id":"esc26a","vraag":"Welk land won het Eurovisie Songfestival van 2026?","goed":"Bulgarije","fout":["Israël","Roemenië","Australië"],"niveau":"m","onderwerp":"Muziek","houdbaar_tot":"2027-05-01","toegevoegd":"2026-12-16"},
+    {"id":"esc26b","vraag":"In welke stad werd het Eurovisie Songfestival van 2026 gehouden?","goed":"Wenen","fout":["Basel","Malmö","Liverpool"],"niveau":"e","onderwerp":"Muziek","houdbaar_tot":"2027-05-01","toegevoegd":"2026-12-16"},
+    {"id":"esc26c","vraag":"Hoe heette het winnende liedje van het Songfestival 2026?","goed":"Bangaranga","fout":["Wasted Love","Tattoo","Euphoria"],"niveau":"h","onderwerp":"Muziek","houdbaar_tot":"2027-05-01","toegevoegd":"2026-12-16"},
+    {"id":"tdf26a","vraag":"Wie won de Tour de France van 2026?","goed":"Tadej Pogačar","fout":["Remco Evenepoel","Jonas Vingegaard","Isaac del Toro"],"niveau":"e","onderwerp":"Sport","houdbaar_tot":"2027-06-30","toegevoegd":"2026-12-16"},
+    {"id":"tdf26b","vraag":"Welke Nederlander won in 2026 de slotrit van de Tour de France in Parijs?","goed":"Mathieu van der Poel","fout":["Dylan Groenewegen","Olav Kooij","Fabio Jakobsen"],"niveau":"m","onderwerp":"Sport","houdbaar_tot":"2027-06-30","toegevoegd":"2026-12-16"},
+    {"id":"tdf26c","vraag":"In welke stad begon de Tour de France van 2026?","goed":"Barcelona","fout":["Bilbao","Rotterdam","Florence"],"niveau":"h","onderwerp":"Sport","houdbaar_tot":"2027-06-30","toegevoegd":"2026-12-16"},
+    {"id":"bepi26","vraag":"Welke planeet bereikte de ruimtesonde BepiColombo in november 2026, na een reis van acht jaar?","goed":"Mercurius","fout":["Venus","Mars","Jupiter"],"niveau":"m","onderwerp":"Wetenschap","houdbaar_tot":"2027-06-30","toegevoegd":"2026-12-16"}
+  ]
+}

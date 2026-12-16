@@ -1,0 +1,34 @@
+name: Actuele vragen
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"   # elke maandag rond 06:17 Nederlandse tijd
+  workflow_dispatch:        # handmatig starten via het tabblad Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pubby-opslaan
+  cancel-in-progress: false
+
+jobs:
+  vragen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Nieuwe vragen maken
+        run: node scripts/maak-vragen.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      - name: Opslaan
+        run: |
+          git config user.name "pubby-bot"
+          git config user.email "pubby-bot@users.noreply.github.com"
+          git add docs/actueel.json
+          git diff --cached --quiet || git commit -m "Nieuwe actuele vragen"
+          git pull --rebase && git push
