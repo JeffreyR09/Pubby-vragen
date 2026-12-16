@@ -9,6 +9,8 @@ on:
   workflow_run:
     workflows: ["Actuele vragen"]
     types: [completed]
+  push:
+    paths: ["stem-instellingen.json"]   # na het kiezen van een stem meteen beginnen
   workflow_dispatch:
 
 permissions:
@@ -29,12 +31,15 @@ jobs:
           node-version: 20
       - name: ffmpeg klaarzetten
         run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Instellingen lezen
+        id: inst
+        run: echo "engine=$(node -p "(() => { try { return require('./stem-instellingen.json').engine || 'gemini' } catch { return 'gemini' } })()")" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
-        if: ${{ vars.STEM_ENGINE == 'pocket' }}
+        if: ${{ vars.STEM_ENGINE == 'pocket' || steps.inst.outputs.engine == 'pocket' }}
         with:
           python-version: "3.12"
       - name: Pocket TTS installeren
-        if: ${{ vars.STEM_ENGINE == 'pocket' }}
+        if: ${{ vars.STEM_ENGINE == 'pocket' || steps.inst.outputs.engine == 'pocket' }}
         run: pip install pocket-tts --extra-index-url https://download.pytorch.org/whl/cpu
       - name: Inspreken
         run: node scripts/maak-stem.mjs

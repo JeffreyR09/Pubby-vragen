@@ -19,8 +19,11 @@ import { geminiGroep, pocketSpreek, LimietBereikt, gekozenModel } from './tts.mj
 const R = createRequire(import.meta.url)('./stem-regels.cjs');
 const TEST = process.argv.includes('--test');
 const MAP = 'docs/stem', INDEX = `${MAP}/index.json`;
-const ENGINE = (process.env.STEM_ENGINE || 'gemini').toLowerCase();
-const STEM = process.env.STEM_VOICE || (ENGINE === 'pocket' ? 'alba' : 'Sadachbia');
+// Keuze staat in stem-instellingen.json (of in GitHub-variabelen, die gaan voor).
+const INST = (() => { try { return JSON.parse(fs.readFileSync('stem-instellingen.json', 'utf8')); } catch { return {}; } })();
+const ENGINE = (process.env.STEM_ENGINE || INST.engine || 'gemini').toLowerCase();
+const STEM = process.env.STEM_VOICE || INST.stem || '';
+if (!STEM && !process.argv.includes('--test')) { console.log('Nog geen stem gekozen (stem-instellingen.json). Eerst de Stem-proef beluisteren en kiezen.'); process.exit(0); }
 const GROEP = Number(process.env.STEM_GROEP || 30);
 const MAX = Number(process.env.STEM_MAX || 9);
 const MAX_MIN = Number(process.env.STEM_MAX_MINUTEN || 300);

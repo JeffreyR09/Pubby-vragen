@@ -75,7 +75,7 @@ const kaarten = Object.entries(info.stemmen).sort(([a], [b]) => a.localeCompare(
   const knipInfo = s.knippen ? `<p class="m">Knippen: ${esc(s.knippen)}${s.minPauzeTussen != null ? ` · pauze tussen zinnen ${s.minPauzeTussen.toFixed(2)} s, binnen zinnen max ${s.maxPauzeBinnen.toFixed(2)} s` : ''}</p>` : '';
   return `<section class="k"><h2>${esc(titel)}</h2><audio controls preload="metadata" src="${s.bestand}"></audio>
 <p class="m">${s.seconden} seconden · gemaakt op ${esc(s.datum)}${s.model ? ' · ' + esc(s.model) : ''}</p>${knipInfo}${los}
-<p class="kies">Deze kiezen: zet bij GitHub-variabelen <code>STEM_ENGINE</code> = <code>${esc(s.engine)}</code> en <code>STEM_VOICE</code> = <code>${esc(s.stem === 'mijn-stem' ? 'docs/stem-proef/mijn-stem.wav' : s.stem)}</code></p></section>`;
+<p class="kies">Deze kiezen: zet in <code>stem-instellingen.json</code> engine <code>${esc(s.engine)}</code> en stem <code>${esc(s.stem === 'mijn-stem' ? 'docs/stem-proef/mijn-stem.m4a' : s.stem)}</code>, of vraag het aan Claude.</p></section>`;
 }).join('\n');
 fs.writeFileSync(`${MAP}/index.html`, `<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pubby · stem-proef</title><style>

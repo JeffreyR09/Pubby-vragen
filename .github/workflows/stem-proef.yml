@@ -4,6 +4,8 @@ name: Stem-proef
 # Maakt dezelfde quizzinnen met een paar stemmen en zet een luisterpagina online:
 # https://JOUW-GEBRUIKERSNAAM.github.io/pubby-vragen/stem-proef/
 on:
+  push:
+    paths: ["docs/stem-proef/start.txt"]   # Claude kan de proef starten door dit bestandje te wijzigen
   workflow_dispatch:
     inputs:
       gemini:
@@ -32,27 +34,23 @@ jobs:
       - name: ffmpeg klaarzetten
         run: which ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
       - name: Gemini-stemmen
-        if: ${{ inputs.gemini != '' }}
         continue-on-error: true
         run: node scripts/stem-proef.mjs gemini "$STEMMEN"
         env:
-          STEMMEN: ${{ inputs.gemini }}
+          STEMMEN: ${{ github.event.inputs.gemini || 'Sadachbia,Puck,Sulafat' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           STEM_MODEL: ${{ vars.STEM_MODEL }}
       - uses: actions/setup-python@v5
-        if: ${{ inputs.pocket != '' }}
         with:
           python-version: "3.12"
       - name: Pocket TTS installeren
-        if: ${{ inputs.pocket != '' }}
         continue-on-error: true
         run: pip install pocket-tts --extra-index-url https://download.pytorch.org/whl/cpu
       - name: Pocket TTS-stemmen
-        if: ${{ inputs.pocket != '' }}
         continue-on-error: true
         run: node scripts/stem-proef.mjs pocket "$STEMMEN"
         env:
-          STEMMEN: ${{ inputs.pocket }}
+          STEMMEN: ${{ github.event.inputs.pocket || 'alba,jean' }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
           POCKET_TAAL: ${{ vars.POCKET_TAAL }}
       - name: Luisterpagina opslaan
