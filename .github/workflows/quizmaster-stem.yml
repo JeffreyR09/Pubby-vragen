@@ -1,11 +1,13 @@
 name: Quizmaster-stem
 
-# Spreekt alle zinnen van de quizmaster in (mp3-bestandjes in docs/stem).
-# Elke dag een stukje, tot alles klaar is (met de gratis Gemini-sleutel ongeveer 2 à 3 dagen).
-# Daarna alleen nog de nieuwe actuele vragen, direct nadat die gemaakt zijn.
+# Spreekt alle zinnen van de quizmaster in (mp3-bestandjes in docs/stem): vragen, antwoorden en vaste zinnen.
+# Draait meerdere keren per dag en gaat steeds verder waar hij was. Is alles klaar of is de gratis
+# Gemini-limiet voor vandaag op, dan stopt hij binnen een minuut zonder iets te veranderen.
+# Nieuwe actuele vragen worden direct na het maken ingesproken.
 on:
   schedule:
-    - cron: "41 8 * * *"   # elke dag rond 09:41 Nederlandse tijd, net na het verversen van de gratis Gemini-limiet
+    - cron: "41 8 * * *"    # 09:41 NL, net na het verversen van de gratis Gemini-limiet
+    - cron: "13 */3 * * *"  # en elke 3 uur: pakt op wat bleef liggen (storing, limiet per minuut, nieuwe vragen)
   workflow_run:
     workflows: ["Actuele vragen"]
     types: [completed]

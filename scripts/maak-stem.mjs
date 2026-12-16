@@ -53,6 +53,7 @@ for (const k of Object.keys(idx.clips)) if (!sleutels.has(k)) { fs.rmSync(`${MAP
 const todo = [...sleutels].filter(([k]) => !idx.clips[k] || idx.clips[k].h !== handtekening || !fs.existsSync(`${MAP}/${idx.clips[k].f}`)).map(([k, t]) => ({ k, t }));
 console.log(`${gewenst.length} zinnen nodig, ${gewenst.length - todo.length} klaar, ${todo.length} te gaan${weg ? `, ${weg} oude verwijderd` : ''}. Stem: ${handtekening}`);
 
+let verzoeken = 0, gemaakt = 0, mislukt = 0;
 function bewaar(item, audio) {
   const f = `${item.k}.mp3`;
   schrijfMp3(audio, `${MAP}/${f}`);
@@ -60,17 +61,20 @@ function bewaar(item, audio) {
 }
 function schrijfIndex() {
   const klaar = gewenst.filter(t => idx.clips[R.key(t)]?.h === handtekening).length;
-  idx.bijgewerkt = new Date().toISOString().slice(0, 10);
-  idx.stem = { engine: ENGINE, stem: STEM, model: ENGINE === 'gemini' ? gekozenModel() : 'pocket-tts' };
+  const oud = (() => { try { return JSON.parse(fs.readFileSync(INDEX, 'utf8')); } catch { return {}; } })();
+  idx.stem = { engine: ENGINE, stem: STEM, model: ENGINE === 'gemini' ? gekozenModel() : (oud.stem?.model || 'pocket-tts') };
+  if (ENGINE === 'gemini' && !gemaakt && oud.stem?.model) idx.stem.model = oud.stem.model;
   idx.voortgang = { klaar, totaal: gewenst.length };
   // stabiele volgorde zodat git-verschillen klein blijven
   idx.clips = Object.fromEntries(Object.entries(idx.clips).sort(([a], [b]) => a.localeCompare(b)));
-  fs.writeFileSync(INDEX, JSON.stringify(idx) + '\n');
+  // alleen opslaan als er echt iets veranderde (anders geen nieuwe commit en niets nieuws voor de app)
+  const zonderDatum = o => JSON.stringify({ ...o, bijgewerkt: undefined });
+  idx.bijgewerkt = oud.bijgewerkt;
+  if (zonderDatum(idx) !== zonderDatum(oud)) { idx.bijgewerkt = new Date().toISOString().slice(0, 10); fs.writeFileSync(INDEX, JSON.stringify(idx) + '\n'); }
   return klaar;
 }
 
 // ---------- inspreken ----------
-let verzoeken = 0, gemaakt = 0, mislukt = 0;
 const rij = [...todo];
 let grootte = GROEP; // wordt kleiner als knippen niet lukt, en groeit weer als het goed gaat
 
@@ -118,4 +122,4 @@ if (TEST) {
 const klaar = schrijfIndex();
 console.log(`Klaar voor nu: ${gemaakt} nieuw ingesproken${mislukt ? `, ${mislukt} mislukt` : ''}. Totaal ${klaar} van ${gewenst.length}.`);
 if (klaar < gewenst.length && ENGINE === 'gemini' && !TEST)
-  console.log(`Nog ${gewenst.length - klaar} te gaan. De volgende run (morgen) gaat automatisch verder.`);
+  console.log(`Nog ${gewenst.length - klaar} te gaan. De volgende run gaat automatisch verder (elke 3 uur; de gratis limiet ververst rond 09:00).`);
