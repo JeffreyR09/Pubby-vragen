@@ -76,9 +76,7 @@ Upload daarna de nieuwe bestanden uit `scripts` en `docs` (**Add file** → **Up
    `https://JOUW-GEBRUIKERSNAAM.github.io/pubby-vragen/stem-proef/`
 3. Luister en kies. Bij elke stem staat welke instelling erbij hoort.
 
-Wil je je eigen stem proberen? Neem met Dictafoon op je iPhone 15 tot 30 seconden rustig voorlezen op, in een stille ruimte.
-Upload dat bestand als `docs/stem-proef/mijn-stem.m4a` en draai de Stem-proef opnieuw.
-Gebruik alleen je eigen stem, of die van iemand die er uitdrukkelijk toestemming voor geeft.
+Zet nooit een opname van je eigen stem of andere persoonlijke bestanden in deze repository: alles hierin is openbaar.
 
 ### 3. Je keuze vastleggen
 **Settings** → **Secrets and variables** → **Actions** → tabblad **Variables** → **New repository variable**:
@@ -102,6 +100,14 @@ Wil je direct beginnen: **Actions** → **Quizmaster-stem** → **Run workflow**
 - **Teams** noemt de stem bij hun kleur ("het blauwe team"), omdat teamnamen pas tijdens het spel bekend zijn.
 
 ---
+
+## Veiligheid en privacy
+
+- Deze repository en de website zijn **openbaar**. Er staan alleen vragen, antwoorden en ingesproken zinnen in, geen gegevens van spelers.
+- De Gemini-sleutel staat alleen als *secret* in GitHub en wordt nooit in een bestand of logboek gezet. De scripts sturen hem in een kop (`x-goog-api-key`), niet in een webadres.
+- Bij het inspreken vraagt het script Google om de verzoeken niet te bewaren (`store: false`).
+- De taken gebruiken vaste versies van GitHub's eigen bouwstenen (vastgepind op een commit), zodat een wijziging daarin niet ongemerkt meedraait.
+- Geen taak start door iets van buitenaf (zoals een pull request van een vreemde): alleen door een schema, door jezelf, of door een wijziging die jij of de bot pusht.
 
 ## Goed om te weten
 

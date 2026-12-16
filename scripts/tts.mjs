@@ -42,7 +42,7 @@ export async function geminiSpreek(tekst, stem) {
   for (const model of kandidaten) {
     for (let poging = 0; poging < 4; poging++) {
       const body = nieuwApi(model)
-        ? { model, input: [{ type: 'user_input', content: [{ type: 'text', text: tekst, annotations: [{ type: 'speech_metadata', style: STIJL }] }] }], response_format: { type: 'audio' }, generation_config: { speech_config: [{ voice: stem }] } }
+        ? { model, input: [{ type: 'user_input', content: [{ type: 'text', text: tekst, annotations: [{ type: 'speech_metadata', style: STIJL }] }] }], response_format: { type: 'audio' }, generation_config: { speech_config: [{ voice: stem }] }, store: false }
         : { contents: [{ role: 'user', parts: [{ text: nieuwApiNaam(model) ? tekst.replace(/<long pause>/g, '...') : `Read aloud in the style of an ${STIJL}:\n\n${tekst.replace(/<long pause>/g, '')}` }] }], generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: stem } } } } };
       const r = await fetch(nieuwApi(model) ? `${BASIS}/interactions` : `${BASIS}/models/${model}:generateContent`, {
         method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': sleutel }, body: JSON.stringify(body),

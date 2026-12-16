@@ -48,9 +48,7 @@ if (soort === 'gemini') {
     } catch (e) { fout('gemini', stem, e); if (/daglimiet|weigert|ontbreekt/i.test(e.message)) break; }
   }
 } else if (soort === 'pocket') {
-  // eigen stem: zet een opname (m4a/mp3/wav, 10–30 seconden, rustige ruimte) in docs/stem-proef/mijn-stem.*
-  const eigen = fs.readdirSync(MAP).find(f => /^mijn-stem\.(m4a|mp3|wav|aac|ogg)$/i.test(f));
-  if (eigen) { const x = leesAudioBestand(`${MAP}/${eigen}`); fs.mkdirSync('/tmp/pubby', { recursive: true }); (await import('./audio.mjs')).schrijfWav(x, '/tmp/pubby/mijn-stem.wav'); stemmen.push('/tmp/pubby/mijn-stem.wav'); }
+  // Een eigen stemopname hoort NIET in deze openbare repository; daarom zit die mogelijkheid er niet meer in.
   for (const stem of stemmen) {
     const label = stem.includes('mijn-stem') ? 'mijn-stem' : stem;
     try {
