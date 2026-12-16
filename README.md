@@ -1,6 +1,6 @@
 # Pubby – actuele vragen
 
-Deze map ververst elke maandag automatisch de categorie **Actueel** van Pubby.
+Deze map ververst elke dag automatisch de categorie **Actueel** van Pubby.
 Alles draait gratis:
 
 - **GitHub Actions** voert het script elke week uit (gratis voor publieke repositories).
@@ -52,7 +52,7 @@ Dit adres komt straks in de app.
 1. Tabblad **Actions** → klik links op **Actuele vragen** → **Run workflow**.
 2. Na een paar minuten staat er een groen vinkje. Open het adres van stap 6: er staan nieuwe vragen in.
 
-Vanaf nu gebeurt het elke maandagochtend vanzelf.
+Vanaf nu gebeurt het elke ochtend vanzelf (8 nieuwe vragen per dag, verlopen vragen verdwijnen).
 
 ---
 
@@ -90,7 +90,7 @@ Zonder deze variabelen wordt de Gemini-stem **Sadachbia** gebruikt.
 ### 4. Inspreken
 De taak **Quizmaster-stem** draait elke ochtend vanzelf en gaat steeds verder waar hij was.
 Met de gratis Gemini-sleutel mag je ongeveer 10 keer per dag iets laten inspreken; per keer gaan er tot 30 zinnen mee.
-Alles (ongeveer 640 zinnen) is daardoor in 2 à 3 dagen klaar. Daarna spreekt hij alleen nog de nieuwe actuele vragen in.
+Alles (ongeveer 640 zinnen) is daardoor in 2 à 3 dagen klaar. Daarna spreekt hij elke dag alleen nog de nieuwe actuele vragen in, direct nadat ze gemaakt zijn.
 Wil je direct beginnen: **Actions** → **Quizmaster-stem** → **Run workflow**.
 
 ### Goed om te weten over de stem

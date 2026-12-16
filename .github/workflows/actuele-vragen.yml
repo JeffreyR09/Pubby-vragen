@@ -2,7 +2,7 @@ name: Actuele vragen
 
 on:
   schedule:
-    - cron: "17 5 * * 1"   # elke maandag rond 06:17 Nederlandse tijd
+    - cron: "17 6 * * *"   # elke dag rond 07:17 Nederlandse tijd
   workflow_dispatch:        # handmatig starten via het tabblad Actions
 
 permissions:
@@ -25,6 +25,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          DAGEN: 2      # nieuws van de afgelopen 2 dagen
+          AANTAL: 8     # nieuwe vragen per dag
       - name: Opslaan
         run: |
           git config user.name "pubby-bot"
