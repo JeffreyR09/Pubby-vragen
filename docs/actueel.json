@@ -1,9 +1,51 @@
 {
   "naam": "Pubby actuele vragen",
-  "bijgewerkt": "2026-12-18",
-  "aantal": 17,
+  "bijgewerkt": "2026-12-19",
+  "aantal": 20,
   "bron": "Gebaseerd op Wikipedia Current events (CC BY-SA), in eigen woorden herschreven",
   "vragen": [
+    {
+      "id": "11z68i5",
+      "vraag": "Welke voetbalclub veroverde in december 2026 voor het eerst in de geschiedenis de titel in de Major League Soccer (MLS)?",
+      "goed": "Vancouver Whitecaps FC",
+      "fout": [
+        "New England Revolution",
+        "Seattle Sounders FC",
+        "Portland Timbers"
+      ],
+      "niveau": "m",
+      "onderwerp": "sport",
+      "houdbaar_tot": "2027-04-18",
+      "toegevoegd": "2026-12-19"
+    },
+    {
+      "id": "zzaucv",
+      "vraag": "Welke Zuid-Koreaanse luchtvaartmaatschappij voerde in december 2026 haar allerlaatste vlucht uit wegens een fusie met Korean Air?",
+      "goed": "Asiana Airlines",
+      "fout": [
+        "Jeju Air",
+        "Air Busan",
+        "T'way Air"
+      ],
+      "niveau": "h",
+      "onderwerp": "opvallend nieuws",
+      "houdbaar_tot": "2027-04-18",
+      "toegevoegd": "2026-12-19"
+    },
+    {
+      "id": "1xbwkjv",
+      "vraag": "Welke bekende Britse budgetwinkelketen werd in december 2026 op het nippertje gered van een algehele sluiting?",
+      "goed": "Poundland",
+      "fout": [
+        "Woolworths",
+        "B&M",
+        "Wilko"
+      ],
+      "niveau": "m",
+      "onderwerp": "opvallend nieuws",
+      "houdbaar_tot": "2027-04-18",
+      "toegevoegd": "2026-12-19"
+    },
     {
       "id": "1korv5c",
       "vraag": "Welke Franse voetbalclub won in december 2026 voor het tweede jaar op rij de FIFA Intercontinental Cup?",
