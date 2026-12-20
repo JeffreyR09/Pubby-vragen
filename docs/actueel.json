@@ -1,9 +1,51 @@
 {
   "naam": "Pubby actuele vragen",
-  "bijgewerkt": "2026-12-19",
-  "aantal": 20,
+  "bijgewerkt": "2026-12-20",
+  "aantal": 23,
   "bron": "Gebaseerd op Wikipedia Current events (CC BY-SA), in eigen woorden herschreven",
   "vragen": [
+    {
+      "id": "pbjvac",
+      "vraag": "Welke voetbalclub won in december 2026 voor het eerst in de clubhistorie de Amerikaanse Major League Soccer?",
+      "goed": "Vancouver Whitecaps FC",
+      "fout": [
+        "New England Revolution",
+        "Toronto FC",
+        "Seattle Sounders FC"
+      ],
+      "niveau": "m",
+      "onderwerp": "sport",
+      "houdbaar_tot": "2027-04-19",
+      "toegevoegd": "2026-12-20"
+    },
+    {
+      "id": "1jtnf6v",
+      "vraag": "Welke club verloor in december 2026 de finale van de Major League Soccer met 1-0 van Vancouver Whitecaps FC?",
+      "goed": "New England Revolution",
+      "fout": [
+        "LA Galaxy",
+        "Inter Miami CF",
+        "Columbus Crew"
+      ],
+      "niveau": "h",
+      "onderwerp": "sport",
+      "houdbaar_tot": "2027-04-19",
+      "toegevoegd": "2026-12-20"
+    },
+    {
+      "id": "es9r3k",
+      "vraag": "In welk Canadees stadion werd in december 2026 de finale van de Amerikaanse Major League Soccer gespeeld?",
+      "goed": "BC Place",
+      "fout": [
+        "BMO Field",
+        "Stade Saputo",
+        "Lumen Field"
+      ],
+      "niveau": "x",
+      "onderwerp": "sport",
+      "houdbaar_tot": "2027-04-19",
+      "toegevoegd": "2026-12-20"
+    },
     {
       "id": "11z68i5",
       "vraag": "Welke voetbalclub veroverde in december 2026 voor het eerst in de geschiedenis de titel in de Major League Soccer (MLS)?",
