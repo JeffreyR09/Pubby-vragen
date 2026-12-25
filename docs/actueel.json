@@ -1,9 +1,37 @@
 {
   "naam": "Pubby actuele vragen",
-  "bijgewerkt": "2026-12-21",
-  "aantal": 23,
+  "bijgewerkt": "2026-12-25",
+  "aantal": 25,
   "bron": "Gebaseerd op Wikipedia Current events (CC BY-SA), in eigen woorden herschreven",
   "vragen": [
+    {
+      "id": "1a4blck",
+      "vraag": "Welk techbedrijf kreeg in december 2026 van de Amsterdamse rechter een verkoopverbod opgelegd voor zijn slimme brillen?",
+      "goed": "Meta",
+      "fout": [
+        "Apple",
+        "Google",
+        "Snap"
+      ],
+      "niveau": "m",
+      "onderwerp": "techniek",
+      "houdbaar_tot": "2027-04-24",
+      "toegevoegd": "2026-12-25"
+    },
+    {
+      "id": "1nm1euu",
+      "vraag": "Waarvoor mag Meta na een uitspraak van de Amsterdamse rechter eind 2026 geen opnames van Nederlanders gebruiken?",
+      "goed": "Het trainen van AI-modellen",
+      "fout": [
+        "Gerichte advertenties",
+        "Gezichtsherkenning",
+        "Ontwikkeling van spraakchips"
+      ],
+      "niveau": "h",
+      "onderwerp": "techniek",
+      "houdbaar_tot": "2027-04-24",
+      "toegevoegd": "2026-12-25"
+    },
     {
       "id": "pbjvac",
       "vraag": "Welke voetbalclub won in december 2026 voor het eerst in de clubhistorie de Amerikaanse Major League Soccer?",
