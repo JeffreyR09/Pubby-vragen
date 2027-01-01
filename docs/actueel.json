@@ -1,9 +1,23 @@
 {
   "naam": "Pubby actuele vragen",
-  "bijgewerkt": "2026-12-31",
-  "aantal": 25,
+  "bijgewerkt": "2027-01-01",
+  "aantal": 26,
   "bron": "Gebaseerd op Wikipedia Current events (CC BY-SA), in eigen woorden herschreven",
   "vragen": [
+    {
+      "id": "1i084c0",
+      "vraag": "Uit welk land komt het bedrijf Karpowership, dat eind 2026 een varende elektriciteitscentrale naar Venezuela stuurde?",
+      "goed": "Turkije",
+      "fout": [
+        "Zuid-Korea",
+        "Noorwegen",
+        "Griekenland"
+      ],
+      "niveau": "h",
+      "onderwerp": "techniek",
+      "houdbaar_tot": "2027-05-01",
+      "toegevoegd": "2027-01-01"
+    },
     {
       "id": "1a4blck",
       "vraag": "Welk techbedrijf kreeg in december 2026 van de Amsterdamse rechter een verkoopverbod opgelegd voor zijn slimme brillen?",
