@@ -1,9 +1,79 @@
 {
   "naam": "Pubby actuele vragen",
-  "bijgewerkt": "2027-01-01",
-  "aantal": 26,
+  "bijgewerkt": "2027-01-02",
+  "aantal": 31,
   "bron": "Gebaseerd op Wikipedia Current events (CC BY-SA), in eigen woorden herschreven",
   "vragen": [
+    {
+      "id": "wql4ww",
+      "vraag": "Welk Disney-personage kreeg in 1931 voor het eerst zijn officiële naam en werd daarom begin 2027 publiek domein?",
+      "goed": "Pluto",
+      "fout": [
+        "Goofy",
+        "Donald Duck",
+        "Boris Boef"
+      ],
+      "niveau": "m",
+      "onderwerp": "film en tv",
+      "houdbaar_tot": "2027-05-02",
+      "toegevoegd": "2027-01-02"
+    },
+    {
+      "id": "vn63gr",
+      "vraag": "Welk Frans kinderboekpersonage, een gekroonde olifant, maakte in 1931 zijn debuut en kwam in 2027 in het publieke domein?",
+      "goed": "Babar",
+      "fout": [
+        "Dumbo",
+        "Elmer",
+        "Pom"
+      ],
+      "niveau": "m",
+      "onderwerp": "cultuur",
+      "houdbaar_tot": "2027-05-02",
+      "toegevoegd": "2027-01-02"
+    },
+    {
+      "id": "1yb8v7",
+      "vraag": "Welke beroemde griezelfilm uit 1931 met acteur Boris Karloff verloor op 1 januari 2027 zijn auteursrechtelijke bescherming?",
+      "goed": "Frankenstein",
+      "fout": [
+        "The Mummy",
+        "King Kong",
+        "The Invisible Man"
+      ],
+      "niveau": "e",
+      "onderwerp": "film en tv",
+      "houdbaar_tot": "2027-05-02",
+      "toegevoegd": "2027-01-02"
+    },
+    {
+      "id": "1vi1n3v",
+      "vraag": "Welke klassieke horrorfilm uit 1931 met acteur Béla Lugosi kwam op Nieuwjaarsdag 2027 in het publieke domein terecht?",
+      "goed": "Dracula",
+      "fout": [
+        "Nosferatu",
+        "Vampyr",
+        "White Zombie"
+      ],
+      "niveau": "h",
+      "onderwerp": "film en tv",
+      "houdbaar_tot": "2027-05-02",
+      "toegevoegd": "2027-01-02"
+    },
+    {
+      "id": "ufnv96",
+      "vraag": "Hoe heet het internationale evenement waarop op 1 januari gevierd wordt dat werken vrij van auteursrechten worden?",
+      "goed": "Public Domain Day",
+      "fout": [
+        "Creative Commons Day",
+        "Open Culture Day",
+        "Copyleft Day"
+      ],
+      "niveau": "e",
+      "onderwerp": "cultuur",
+      "houdbaar_tot": "2027-05-02",
+      "toegevoegd": "2027-01-02"
+    },
     {
       "id": "1i084c0",
       "vraag": "Uit welk land komt het bedrijf Karpowership, dat eind 2026 een varende elektriciteitscentrale naar Venezuela stuurde?",
